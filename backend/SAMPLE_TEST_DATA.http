@@ -1,0 +1,84 @@
+// Sample data to test the Scholarship Portal recommendation pipeline
+// Use with REST Client / Thunder Client
+
+### Register Student + Provide Quiz Data
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "password": "Alice@123",
+  "profile": {
+    "cgpa": 8.8,
+    "gender": "female",
+    "qualification": "UG",
+    "major": "Computer Science",
+    "skills": ["python", "ai", "ml"],
+    "interests": ["robotics", "research"],
+    "preferredLocations": ["Remote", "USA"],
+    "quizCompleted": true
+  }
+}
+
+### Login Student (Grab token)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "Alice@123"
+}
+
+### Create Scholarship (Admin token required)
+POST http://localhost:5000/api/scholarships
+Authorization: Bearer {{ADMIN_TOKEN}}
+Content-Type: application/json
+
+{
+  "title": "AI Excellence Award",
+  "description": "Supports women in AI with strong research focus",
+  "provider": "Tech Foundation",
+  "amount": 7000,
+  "deadline": "2026-06-30",
+  "tags": ["ai", "research", "women-in-tech"],
+  "criteria": {
+    "minCGPA": 8,
+    "majorRequired": ["Computer Science", "Data Science"],
+    "qualifications": ["UG"],
+    "categories": ["women"],
+    "skills": ["python", "machine learning"],
+    "preferredLocations": ["Remote", "USA"]
+  }
+}
+
+### Filter Scholarships (Manual filters)
+GET http://localhost:5000/api/scholarships?minCGPA=8&qualification=UG&skills=python,ml
+
+### Personalized Recommendations (Student token)
+GET http://localhost:5000/api/recommendations/personalized?limit=5
+Authorization: Bearer {{STUDENT_TOKEN}}
+
+### AI Summary of Matches
+GET http://localhost:5000/api/recommendations/ai
+Authorization: Bearer {{STUDENT_TOKEN}}
+
+### Course Catalog (optional filters)
+GET http://localhost:5000/api/courses?skills=python&degreeLevel=UG
+
+### Submit Application (Student)
+POST http://localhost:5000/api/applications/apply
+Content-Type: application/json
+
+{
+  "studentId": "{{STUDENT_ID}}",
+  "scholarshipId": "{{SCHOLARSHIP_ID}}",
+  "essay": "I lead the AI club and published research on ethical AI.",
+  "documents": [
+    "https://example.com/transcript.pdf"
+  ]
+}
+
+### Analytics – Applications per Scholarship (requires auth)
+GET http://localhost:5000/api/applications/summary/by-scholarship
+Authorization: Bearer {{ADMIN_TOKEN}}
