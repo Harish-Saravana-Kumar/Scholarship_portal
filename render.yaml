@@ -5,14 +5,17 @@ services:
     rootDir: backend
     plan: free
     buildCommand: npm install
-    startCommand: node server.js
+    startCommand: npm run start
+    healthCheckPath: /health
     envVars:
       - key: MONGODB_URI
-        sync: false   # add value in dashboard after deploy
+        sync: false   # Add Atlas connection string in dashboard
       - key: JWT_SECRET
-        sync: false
-      - key: PORT
-        value: 10000
+        sync: false   # Set a strong secret key
+      - key: CORS_ORIGINS
+        sync: false   # Set to frontend URL after deployment (e.g., https://scholarship-frontend.onrender.com)
+      - key: NODE_ENV
+        value: production
 
   - type: static_site
     name: scholarship-frontend
@@ -21,4 +24,4 @@ services:
     publishPath: dist
     envVars:
       - key: VITE_API_BASE_URL
-        sync: false   # set to backend URL once created
+        sync: false   # Set to backend service URL after deployment (e.g., https://scholarship-backend.onrender.com)
